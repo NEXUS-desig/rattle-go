@@ -1,0 +1,6 @@
+-- A file with a hole: check it to see the goal.
+id : (A : Type 0) → A → A
+id A x = x
+
+test : (n : ℕ) → id ℕ n ≡ n
+test n = ?

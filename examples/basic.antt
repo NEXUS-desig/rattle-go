@@ -1,0 +1,11 @@
+-- A first check: the polymorphic identity.
+id : (A : Type 0) → A → A
+id A x = x
+
+const : (A B : Type 0) → A → B → A
+const A B a b = a
+
+-- Natural numbers by pattern matching.
+double : ℕ → ℕ
+double zero = zero
+double (suc n) = suc (suc (double n))

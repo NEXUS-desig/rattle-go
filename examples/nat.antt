@@ -1,0 +1,17 @@
+-- Natural numbers: recursion, computation, and a proof by refl.
+data List (A : Type 0) where
+  nil : List A
+  cons : A → List A → List A
+
+plus : ℕ → ℕ → ℕ
+plus zero m = m
+plus (suc n) m = suc (plus n m)
+
+sum : List ℕ → ℕ
+sum nil = zero
+sum (cons x xs) = plus x (sum xs)
+
+-- sum computes on a closed list: 7 + 8 + 9 = 24.
+total : sum [7, 8, 9] ≡ 24
+unfolding sum plus
+total = refl
